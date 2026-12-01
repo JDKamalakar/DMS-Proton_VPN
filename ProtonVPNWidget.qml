@@ -9,6 +9,7 @@ import qs.Modules.Plugins
 import qs.Services
 import QtQuick.Controls
 import QtQuick.Effects
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -662,7 +663,7 @@ PluginComponent {
 
     Component {
         id: refreshingIconComp
-        DankIcon {
+        DIcon {
             name: "cached"; size: parent.width; color: Theme.primary
             anchors.centerIn: parent
             RotationAnimation on rotation { from: 0; to: 360; duration: 1000; loops: Animation.Infinite }
@@ -803,7 +804,7 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: (root.isConnecting || root.isDisconnecting || root.vpnStatus === "Connected") ? 0 : 6
 
-                                DankIcon {
+                                DIcon {
                                     id: connBtnIcon
                                     name: (root.isConnecting || root.isDisconnecting) ? "cached" : (root.vpnStatus === "Connected" ? "link_off" : "link")
                                     size: (root.isConnecting || root.isDisconnecting) ? 20 : 18
@@ -828,7 +829,7 @@ PluginComponent {
                                 }
                             }
 
-                            DankRipple {
+                            DRipple {
                                 id: mainBtnRipple
                                 anchors.fill: parent
                                 cornerRadius: mainActionBg.topLeftRadius
@@ -892,7 +893,7 @@ PluginComponent {
                                 Behavior on bottomRightRadius { NumberAnimation { duration: Theme.popoutAnimationDuration; easing.type: Easing.InOutQuad } }
                             }
 
-                            DankIcon {
+                            DIcon {
                                 name: "sync_alt"
                                 size: 18
                                 color: Theme.primary
@@ -901,7 +902,7 @@ PluginComponent {
                                 Behavior on rotation { NumberAnimation { duration: Theme.popoutAnimationDuration; easing.type: Easing.OutBack } }
                             }
 
-                            DankRipple {
+                            DRipple {
                                 id: reconnectBtnRipple
                                 anchors.fill: parent
                                 cornerRadius: reconnectBg.topLeftRadius
@@ -939,7 +940,7 @@ PluginComponent {
                     anchors.rightMargin: Theme.spacingM
                     spacing: Theme.spacingM
 
-                    DankIcon {
+                    DIcon {
                         name: "warning"
                         size: 22
                         color: Theme.error
@@ -986,7 +987,7 @@ PluginComponent {
                     anchors.rightMargin: Theme.spacingM
                     spacing: Theme.spacingS
 
-                    DankIcon {
+                    DIcon {
                         name: "system_update"
                         size: 20
                         color: Theme.primary
@@ -1011,7 +1012,7 @@ PluginComponent {
                         }
                     }
 
-                    DankButton {
+                    DButton {
                         text: "Update"
                         iconName: "arrow_forward"
                         buttonHeight: 28
@@ -1045,7 +1046,7 @@ PluginComponent {
                     anchors.rightMargin: Theme.spacingM
                     spacing: Theme.spacingM
 
-                    DankIcon {
+                    DIcon {
                         name: "no_accounts"
                         size: 22
                         color: Theme.error
@@ -1089,7 +1090,7 @@ PluginComponent {
                     RowLayout {
                         width: parent.width
                         spacing: Theme.spacingXS
-                        DankIcon {
+                        DIcon {
                             name: "info"
                             size: 14
                             color: Theme.surfaceText
@@ -1139,7 +1140,7 @@ PluginComponent {
 
                             RowLayout {
                                 anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: Theme.spacingS
-                                DankIcon { name: "dns"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
+                                DIcon { name: "dns"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
                                 StyledText { text: "Server"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                                 Item { Layout.fillWidth: true }
                                 StyledText { text: root.vpnStatus === "Connected" ? (root.connectedServer || "Connected") : "Disconnected"; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Normal; color: root.vpnStatus === "Connected" ? Theme.primary : Theme.surfaceVariantText }
@@ -1175,7 +1176,7 @@ PluginComponent {
 
                             RowLayout {
                                 anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: Theme.spacingS
-                                DankIcon { name: "location_on"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
+                                DIcon { name: "location_on"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
                                 StyledText { text: "Region"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                                 Item { Layout.fillWidth: true }
                                 StyledText { 
@@ -1215,7 +1216,7 @@ PluginComponent {
 
                             RowLayout {
                                 anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: Theme.spacingS
-                                DankIcon { name: "security"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
+                                DIcon { name: "security"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
                                 StyledText { text: "Protocol"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                                 Item { Layout.fillWidth: true }
                                 StyledText { 
@@ -1252,7 +1253,7 @@ PluginComponent {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
                             spacing: 6
-                            DankIcon { name: "arrow_downward"; size: 16; color: Theme.primary; Layout.alignment: Qt.AlignVCenter }
+                            DIcon { name: "arrow_downward"; size: 16; color: Theme.primary; Layout.alignment: Qt.AlignVCenter }
                             Column {
                                 Layout.alignment: Qt.AlignVCenter; spacing: 0
                                 StyledText { text: "Download"; font.pixelSize: Theme.fontSizeSmall - 2; color: Theme.surfaceVariantText }
@@ -1273,7 +1274,7 @@ PluginComponent {
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
                             spacing: 6
-                            DankIcon { name: "arrow_upward"; size: 16; color: Theme.primary; Layout.alignment: Qt.AlignVCenter }
+                            DIcon { name: "arrow_upward"; size: 16; color: Theme.primary; Layout.alignment: Qt.AlignVCenter }
                             Column {
                                 Layout.alignment: Qt.AlignVCenter; spacing: 0
                                 StyledText { text: "Upload"; font.pixelSize: Theme.fontSizeSmall - 2; color: Theme.surfaceVariantText }
@@ -1377,7 +1378,7 @@ PluginComponent {
                             }
                         }
 
-                        DankRipple {
+                        DRipple {
                             id: quickConnRipple
                             anchors.fill: parent
                             clip: true
@@ -1397,7 +1398,7 @@ PluginComponent {
 
                         RowLayout {
                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: Theme.spacingS
-                            DankIcon { name: "bolt"; size: 18; color: Theme.surfaceText; Layout.alignment: Qt.AlignVCenter }
+                            DIcon { name: "bolt"; size: 18; color: Theme.surfaceText; Layout.alignment: Qt.AlignVCenter }
                             StyledText { 
                                 text: {
                                     let t = PluginService.loadPluginData("protonVPN", "quickConnectType", root._quickConnectType || "fastest");
@@ -1502,7 +1503,7 @@ PluginComponent {
                                             }
                                         }
 
-                                        DankRipple {
+                                        DRipple {
                                             id: countryRipple
                                             anchors.fill: parent
                                             clip: true
@@ -1548,7 +1549,7 @@ PluginComponent {
 
                                                 StyledText { text: modelData.name; Layout.fillWidth: true; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Normal; color: Theme.surfaceText; Layout.alignment: Qt.AlignVCenter }
 
-                                                DankIcon {
+                                                DIcon {
                                                     name: "expand_more"
                                                     size: 16
                                                     color: Theme.surfaceVariantText
@@ -1631,7 +1632,7 @@ PluginComponent {
                                                             }
                                                         }
 
-                                                        DankRipple {
+                                                        DRipple {
                                                             id: fastestServerRipple
                                                             anchors.fill: parent
                                                             cornerRadius: fastestBg.tlrAnim
@@ -1650,7 +1651,7 @@ PluginComponent {
 
                                                         RowLayout {
                                                             anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: Theme.spacingS
-                                                            DankIcon { name: "bolt"; size: 16; color: Theme.primary; opacity: 0.85 }
+                                                            DIcon { name: "bolt"; size: 16; color: Theme.primary; opacity: 0.85 }
                                                             StyledText { text: "Fastest " + modelData.name + " Server"; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Normal; color: Theme.primary; Layout.fillWidth: true }
                                                             StyledText { text: "Connect"; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Normal; color: Theme.primary }
                                                         }
@@ -1702,7 +1703,7 @@ PluginComponent {
                                                                 }
                                                             }
 
-                                                            DankRipple {
+                                                            DRipple {
                                                                 id: srvRipple
                                                                 anchors.fill: parent
                                                                 cornerRadius: srvBg.tlrAnim
@@ -1719,7 +1720,7 @@ PluginComponent {
 
                                                             RowLayout {
                                                                 anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12; spacing: Theme.spacingS
-                                                                DankIcon { name: "dns"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
+                                                                DIcon { name: "dns"; size: 16; color: Theme.surfaceText; opacity: 0.7; Layout.alignment: Qt.AlignVCenter }
                                                                 StyledText { text: modelData.name; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText; Layout.fillWidth: true }
                                                                 StyledText { text: modelData.load; font.pixelSize: Theme.fontSizeSmall; font.family: "Monospace"; color: Theme.primary }
                                                             }
