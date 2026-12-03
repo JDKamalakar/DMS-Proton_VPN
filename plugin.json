@@ -4,6 +4,7 @@
     "description": "Proton VPN client using pVPN backend CLI.",
     "category": "utilities",
     "version": "1.2.2",
+    "requires_dms": ">=2.0.0",
     "author": "JDKamalakar",
     "icon": "vpn_key",
     "type": "widget",

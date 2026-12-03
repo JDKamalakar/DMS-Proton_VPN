@@ -8,6 +8,7 @@ import qs.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import qs.Services
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -185,7 +186,7 @@ PluginSettings {
             Row {
                 spacing: Theme.spacingXS
                 leftPadding: Theme.spacingM
-                DankIcon {
+                DIcon {
                     name: "tune"
                     size: 16
                     color: Theme.primary
@@ -239,7 +240,7 @@ PluginSettings {
                                 color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
                                 Layout.alignment: Qt.AlignVCenter
 
-                                DankIcon {
+                                DIcon {
                                     name: "vpn_key"
                                     size: 18
                                     color: Theme.primary
@@ -268,7 +269,7 @@ PluginSettings {
                             }
                         }
 
-                        DankDropdown {
+                        DDropdown {
                             id: protoDropdown
                             readonly property var protoMap: ({
                                 "Smart": "smart",
@@ -334,7 +335,7 @@ PluginSettings {
                                 color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
                                 Layout.alignment: Qt.AlignVCenter
 
-                                DankIcon {
+                                DIcon {
                                     name: "flash_on"
                                     size: 18
                                     color: Theme.primary
@@ -363,7 +364,7 @@ PluginSettings {
                             }
                         }
 
-                        DankDropdown {
+                        DDropdown {
                             id: targetTypeDropdown
                             readonly property var targetMap: ({
                                 "Fastest Server": "fastest",
@@ -406,7 +407,7 @@ PluginSettings {
                                 Layout.alignment: Qt.AlignVCenter
                             }
 
-                            DankDropdown {
+                            DDropdown {
                                 id: countryDropdown
                                 Layout.fillWidth: true
                                 compactMode: true
@@ -440,7 +441,7 @@ PluginSettings {
                             spacing: Theme.spacingS
                             visible: root.quickConnectType === "custom"
 
-                            DankTextField {
+                            DTextField {
                                 id: customServerField
                                 Layout.fillWidth: true
                                 text: root.quickConnectCustom
@@ -511,7 +512,7 @@ PluginSettings {
                             Layout.alignment: Qt.AlignVCenter
                             Behavior on color { ColorAnimation { duration: 150 } }
 
-                            DankIcon {
+                            DIcon {
                                 name: "dns"
                                 size: 18
                                 color: showConnectSwitch.checked ? Theme.primary : Theme.surfaceVariantText
@@ -540,7 +541,7 @@ PluginSettings {
                             }
                         }
 
-                        DankToggle {
+                        DToggle {
                             id: showConnectSwitch
                             hideText: true
                             checked: root.showConnectContainer
@@ -584,7 +585,7 @@ PluginSettings {
                             Layout.alignment: Qt.AlignVCenter
                             Behavior on color { ColorAnimation { duration: 150 } }
 
-                            DankIcon {
+                            DIcon {
                                 name: "speed"
                                 size: 18
                                 color: showSpeedSwitch.checked ? Theme.primary : Theme.surfaceVariantText
@@ -613,7 +614,7 @@ PluginSettings {
                             }
                         }
 
-                        DankToggle {
+                        DToggle {
                             id: showSpeedSwitch
                             hideText: true
                             checked: root.showSpeedContainer
@@ -657,7 +658,7 @@ PluginSettings {
                             Layout.alignment: Qt.AlignVCenter
                             Behavior on color { ColorAnimation { duration: 150 } }
 
-                            DankIcon {
+                            DIcon {
                                 name: "monetization_on"
                                 size: 18
                                 color: paidServersSwitch.checked ? Theme.primary : Theme.surfaceVariantText
@@ -686,7 +687,7 @@ PluginSettings {
                             }
                         }
 
-                        DankToggle {
+                        DToggle {
                             id: paidServersSwitch
                             hideText: true
                             checked: root.paidServersOnly
@@ -872,7 +873,7 @@ PluginSettings {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingXS
 
-                        DankIcon {
+                        DIcon {
                             name: "extension"
                             size: 16
                             color: Theme.primary
@@ -888,7 +889,7 @@ PluginSettings {
                         }
                     }
 
-                    DankIcon {
+                    DIcon {
                         anchors.right: parent.right
                         anchors.rightMargin: Theme.spacingM
                         anchors.verticalCenter: parent.verticalCenter
@@ -965,7 +966,7 @@ PluginSettings {
                                 Layout.fillWidth: true
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "system_update"
                                     size: 24
                                     color: Theme.primary
@@ -1019,7 +1020,7 @@ PluginSettings {
                                         anchors.centerIn: parent
                                         spacing: Theme.spacingXS
 
-                                        DankIcon {
+                                        DIcon {
                                             name: "terminal"
                                             size: 16
                                             color: Theme.surfaceContainerHighest
@@ -1068,7 +1069,7 @@ PluginSettings {
                                         anchors.centerIn: parent
                                         spacing: Theme.spacingXS
 
-                                        DankIcon {
+                                        DIcon {
                                             name: "refresh"
                                             size: 16
                                             color: Theme.primary
@@ -1130,7 +1131,7 @@ PluginSettings {
                                 Layout.fillWidth: true
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: "warning"
                                     size: 24
                                     color: Theme.error
@@ -1184,7 +1185,7 @@ PluginSettings {
                                         anchors.centerIn: parent
                                         spacing: Theme.spacingXS
 
-                                        DankIcon {
+                                        DIcon {
                                             name: "download"
                                             size: 16
                                             color: Theme.surfaceContainerHighest
@@ -1233,7 +1234,7 @@ PluginSettings {
                                         anchors.centerIn: parent
                                         spacing: Theme.spacingXS
 
-                                        DankIcon {
+                                        DIcon {
                                             name: "refresh"
                                             size: 16
                                             color: Theme.primary
@@ -1295,7 +1296,7 @@ PluginSettings {
                                 Layout.fillWidth: true
                                 spacing: Theme.spacingM
 
-                                DankIcon {
+                                DIcon {
                                     name: depsWrapper.depStatus.logged_in ? "account_circle" : "no_accounts"
                                     size: 24
                                     color: depsWrapper.depStatus.logged_in ? Theme.success : Theme.surfaceVariantText
@@ -1324,7 +1325,7 @@ PluginSettings {
                                     }
                                 }
 
-                                DankButton {
+                                DButton {
                                     visible: depsWrapper.depStatus.logged_in
                                     text: depsWrapper.isLoggingOut ? "Logging out..." : "Log Out"
                                     iconName: "logout"
@@ -1361,7 +1362,7 @@ PluginSettings {
                                 Layout.fillWidth: true
                                 spacing: Theme.spacingS
 
-                                DankTextField {
+                                DTextField {
                                     id: usernameInput
                                     Layout.fillWidth: true
                                     labelText: "Proton Username or Email"
@@ -1370,7 +1371,7 @@ PluginSettings {
                                     cornerRadius: root.outerR
                                 }
 
-                                DankTextField {
+                                DTextField {
                                     id: passwordInput
                                     Layout.fillWidth: true
                                     labelText: "Password"
@@ -1381,7 +1382,7 @@ PluginSettings {
                                     cornerRadius: root.outerR
                                 }
 
-                                DankTextField {
+                                DTextField {
                                     id: twoFactorInput
                                     Layout.fillWidth: true
                                     labelText: "2FA Code (Optional)"
@@ -1417,7 +1418,7 @@ PluginSettings {
                                             anchors.centerIn: parent
                                             spacing: Theme.spacingXS
 
-                                            DankIcon {
+                                            DIcon {
                                                 name: depsWrapper.isLoggingIn ? "hourglass_top" : "login"
                                                 size: 16
                                                 color: Theme.surfaceContainerHighest
@@ -1467,7 +1468,7 @@ PluginSettings {
                                             anchors.centerIn: parent
                                             spacing: Theme.spacingXS
 
-                                            DankIcon {
+                                            DIcon {
                                                 name: "refresh"
                                                 size: 16
                                                 color: Theme.primary
@@ -1579,7 +1580,7 @@ PluginSettings {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: Theme.spacingXS
 
-                                DankIcon {
+                                DIcon {
                                     name: "memory"
                                     size: 16
                                     color: Theme.primary
@@ -1619,7 +1620,7 @@ PluginSettings {
                                     anchors.centerIn: parent
                                     spacing: 6
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "delete"
                                         size: 16
                                         color: Theme.error
