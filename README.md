@@ -8,7 +8,7 @@
 
 ### Premium Proton VPN Management
 
-Connect, monitor, and manage your Proton VPN connections – easier than ever on the Dank Material Shell.
+Connect, monitor, and manage your Proton VPN connections – easier than ever on DMS.
 
 [![DMS Compatible](https://img.shields.io/badge/DMS-Compatible-purple.svg?labelColor=27303D)](https://github.com/Dank-Material-Shell)
 [![License](https://img.shields.io/badge/License-DMS-blue.svg?labelColor=27303D&color=0877d2)](https://github.com/DankMaterialShell)
@@ -60,7 +60,7 @@ Before reporting a new issue, take a look at the [FAQ](https://github.com/JDKama
 
 ### Credits
 
-Built with ❤️ for the [Dank Material Shell](https://github.com/DankMaterialShell) community.
+Built with ❤️ for the [DMS](https://github.com/DankMaterialShell) community.
 
 <a href="https://github.com/JDKamalakar/DMS-Proton_VPN/graphs/contributors">
     <img src="https://contrib.rocks/image?repo=JDKamalakar/DMS-Proton_VPN" alt="Proton VPN contributors" title="Proton VPN contributors" width="100"/>
@@ -72,6 +72,6 @@ The developer(s) of this application does not have any affiliation with Proton A
 
 ### 📜 License
 
-Part of DankMaterialShell. Check the main repository for license information.
+Part of DMS. Check the main repository for license information.
 
 </div>
