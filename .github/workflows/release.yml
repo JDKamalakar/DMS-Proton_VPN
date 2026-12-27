@@ -77,22 +77,39 @@ jobs:
               core.warning(`Error finding previous tags: ${err.message}`);
             }
 
-            // 4. Generate changelog of commits between previous tag and HEAD
+            // 4. Extract changelog for this version from CHANGELOG.md (fallback to git log)
             let changelog = '';
             try {
-              const range = prevTag ? `${prevTag}..HEAD` : 'HEAD';
-              core.info(`Generating changelog for git log range: ${range}`);
-              
-              const gitLog = execSync(`git log ${range} --pretty=format:"* %s ([%h](https://github.com/${context.repo.owner}/${context.repo.repo}/commit/%H))" --no-merges`, { encoding: 'utf8' }).trim();
-              
-              if (gitLog) {
-                changelog = `### What's Changed\n\n${gitLog}\n`;
-              } else {
-                changelog = `### What's Changed\n\n* Release version ${currentVersion}\n`;
+              if (fs.existsSync('CHANGELOG.md')) {
+                const md = fs.readFileSync('CHANGELOG.md', 'utf8').replace(/\r\n/g, '\n');
+                const escapedVer = currentVersion.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const headingRe = new RegExp(`^##\\s+(?:\\[${escapedVer}\\]|v?${escapedVer})(?:\\s.*)?$`, 'm');
+                const match = md.match(headingRe);
+                if (match) {
+                  const rest = md.slice(match.index + match[0].length);
+                  const nextHeading = rest.search(/^##\s+/m);
+                  const section = (nextHeading === -1 ? rest : rest.slice(0, nextHeading)).trim();
+                  if (section) {
+                    changelog = `### What's Changed\n\n${section}\n`;
+                  }
+                }
               }
             } catch (err) {
-              core.warning(`Failed to extract git log: ${err.message}`);
-              changelog = `### What's Changed\n\n* Release version ${currentVersion}\n`;
+              core.warning(`Failed to parse CHANGELOG.md: ${err.message}`);
+            }
+
+            if (!changelog) {
+              try {
+                const range = prevTag ? `${prevTag}..HEAD` : 'HEAD';
+                core.info(`Generating changelog for git log range: ${range}`);
+                const gitLog = execSync(`git log ${range} --pretty=format:"* %s ([%h](https://github.com/${context.repo.owner}/${context.repo.repo}/commit/%H))" --no-merges`, { encoding: 'utf8' }).trim();
+                changelog = gitLog
+                  ? `### What's Changed\n\n${gitLog}\n`
+                  : `### What's Changed\n\n* Release version ${currentVersion}\n`;
+              } catch (err) {
+                core.warning(`Failed to extract git log: ${err.message}`);
+                changelog = `### What's Changed\n\n* Release version ${currentVersion}\n`;
+              }
             }
 
             if (prevTag) {
@@ -148,4 +165,5 @@ jobs:
               core.info(`Successfully uploaded asset: ${uploadResponse.data.browser_download_url}`);
             } catch (err) {
               core.setFailed(`Failed to upload release asset: ${err.message}`);
+              return;
             }

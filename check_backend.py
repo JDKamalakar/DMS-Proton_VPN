@@ -69,25 +69,15 @@ try:
 except Exception:
     pass
 
-# Check if daemon has the API version override or if it gets 5003
+# Check if daemon's configured API version (or default) gets HTTP 422 / Code 5003
 try:
-    env_out = subprocess.check_output(["systemctl", "show", "pvpnd", "-p", "Environment", "--no-pager"], stderr=subprocess.DEVNULL).decode()
-    if "PVPN_APPVERSION" not in env_out:
-        # Check if the unoverridden version 4.19.0 gets 5003 error
-        probe_req = urllib.request.Request("https://vpn-api.proton.me/vpn/v2", headers={
-            "User-Agent": "ProtonVPN/4.19.0 (Linux; go-pvpn)",
-            "x-pm-appversion": "linux-vpn@4.19.0",
-            "Content-Type": "application/json"
-        })
-        try:
-            with urllib.request.urlopen(probe_req, timeout=3) as _:
-                pass
-        except urllib.error.HTTPError as e:
-            if e.code == 422:
-                body = e.read().decode("utf-8", errors="ignore")
-                if "5003" in body:
-                    status["api_unsupported"] = True
-                    status["has_update"] = True
+    import resolve_app_version
+    resolved, current, supported = resolve_app_version.resolve_version()
+    status["app_version"] = current
+    status["suggested_app_version"] = resolved
+    if supported is False:
+        status["api_unsupported"] = True
+        status["has_update"] = True
 except Exception:
     pass
 

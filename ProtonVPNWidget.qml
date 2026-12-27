@@ -663,10 +663,11 @@ PluginComponent {
 
     Component {
         id: refreshingIconComp
-        DIcon {
-            name: "cached"; size: parent.width; color: Theme.primary
+        DLoadingIndicator {
+            size: Math.min(parent.width, parent.height)
+            color: Theme.primary
+            running: true
             anchors.centerIn: parent
-            RotationAnimation on rotation { from: 0; to: 360; duration: 1000; loops: Animation.Infinite }
         }
     }
 
@@ -804,17 +805,21 @@ PluginComponent {
                                 anchors.centerIn: parent
                                 spacing: (root.isConnecting || root.isDisconnecting || root.vpnStatus === "Connected") ? 0 : 6
 
+                                DLoadingIndicator {
+                                    size: 20
+                                    color: Theme.primary
+                                    running: root.isConnecting || root.isDisconnecting
+                                    visible: root.isConnecting || root.isDisconnecting
+                                    Layout.alignment: Qt.AlignVCenter
+                                }
+
                                 DIcon {
                                     id: connBtnIcon
-                                    name: (root.isConnecting || root.isDisconnecting) ? "cached" : (root.vpnStatus === "Connected" ? "link_off" : "link")
-                                    size: (root.isConnecting || root.isDisconnecting) ? 20 : 18
+                                    name: root.vpnStatus === "Connected" ? "link_off" : "link"
+                                    size: 18
                                     color: Theme.primary
+                                    visible: !(root.isConnecting || root.isDisconnecting)
                                     Layout.alignment: Qt.AlignVCenter
-
-                                    RotationAnimation on rotation {
-                                        from: 0; to: 360; duration: 1000; loops: Animation.Infinite; running: root.isConnecting || root.isDisconnecting
-                                        onRunningChanged: { if (!running) rotation = 0; }
-                                    }
                                 }
 
                                 StyledText {
@@ -1077,10 +1082,18 @@ PluginComponent {
 
             // 2. Connection Details Container
             StyledRect {
+                id: connDetailsContainer
+                readonly property bool showDetails: root.vpnStatus === "Connected"
                 width: Math.max(0, parent.width - (mainCol.inCC ? 32 : 0)); anchors.horizontalCenter: parent.horizontalCenter
-                height: connDetailsCol.implicitHeight + Theme.spacingM * 2
+                height: showDetails ? (connDetailsCol.implicitHeight + Theme.spacingM * 2) : 0
+                opacity: showDetails ? 1.0 : 0.0
+                visible: height > 0
+                clip: true
                 radius: Theme.cornerRadius; color: Theme.withAlpha(Theme.surfaceContainerHigh, Theme.popupTransparency)
-                border.width: 1; border.color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
+                border.width: showDetails ? 1 : 0; border.color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.15)
+
+                Behavior on height { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
                 Column {
                     id: connDetailsCol

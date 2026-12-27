@@ -978,7 +978,9 @@ PluginSettings {
                                     spacing: 2
 
                                     StyledText {
-                                        text: "Update Available for pVPN Backend"
+                                        text: depsWrapper.depStatus.api_unsupported
+                                            ? "Proton API Version Override Needed"
+                                            : "Update Available for pVPN Backend"
                                         font.pixelSize: Theme.fontSizeMedium
                                         font.weight: Font.Bold
                                         color: Theme.primary
@@ -986,7 +988,9 @@ PluginSettings {
 
                                     StyledText {
                                         Layout.fillWidth: true
-                                        text: "Installed: " + (depsWrapper.depStatus.installed_version || "unknown") + "  →  Latest: " + depsWrapper.depStatus.latest_version + ". Outdated backends may fail authentication or stop connecting due to Proton API updates."
+                                        text: depsWrapper.depStatus.api_unsupported
+                                            ? ("Current API version (" + (depsWrapper.depStatus.app_version || "unknown") + ") is no longer accepted by Proton. Click \"Update Backend\" to switch to " + (depsWrapper.depStatus.suggested_app_version || "a newer version") + ".")
+                                            : ("Installed: " + (depsWrapper.depStatus.installed_version || "unknown") + "  →  Latest: " + depsWrapper.depStatus.latest_version + ". Outdated backends may fail authentication or stop connecting due to Proton API updates.")
                                         font.pixelSize: Theme.fontSizeSmall
                                         color: Theme.surfaceText
                                         wrapMode: Text.WordWrap
